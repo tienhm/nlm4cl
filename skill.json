@@ -1,0 +1,42 @@
+{
+  "name": "nlm4cl",
+  "version": "2.0.0",
+  "description": "Security-hardened NotebookLM integration for Claude Code. Query Google NotebookLM notebooks with enterprise-grade security: encrypted credentials, rate limiting, URL validation, and comprehensive audit logging.",
+  "author": "tienhm",
+  "license": "MIT",
+  "keywords": [
+    "notebooklm",
+    "google",
+    "ai",
+    "claude",
+    "security",
+    "rag",
+    "knowledge-base"
+  ],
+  "main": "scripts/run.py",
+  "scripts": {
+    "setup": "python3 scripts/run.py setup_environment",
+    "auth": "python3 scripts/run.py auth_manager setup",
+    "query": "python3 scripts/run.py ask_question",
+    "manage": "python3 scripts/run.py notebook_manager",
+    "cleanup": "python3 scripts/run.py cleanup_manager"
+  },
+  "security": {
+    "encrypted_storage": true,
+    "rate_limiting": true,
+    "url_validation": true,
+    "session_expiration": true,
+    "audit_logging": true,
+    "owasp_compliance": "8/10"
+  },
+  "environment": {
+    "NOTEBOOKLM_LOGIN_TIMEOUT_MINUTES": "Login timeout (1-30 min, default: 10)",
+    "NOTEBOOKLM_QUERY_TIMEOUT_SECONDS": "Query timeout (10-300 sec, default: 120)",
+    "NOTEBOOKLM_SESSION_MAX_AGE_DAYS": "Session max age (1-30 days, default: 7)",
+    "CONTAINER": "Set to 'true' in Docker to enable --no-sandbox"
+  },
+  "requirements": {
+    "python": ">=3.8",
+    "chrome": "Google Chrome browser"
+  }
+}
