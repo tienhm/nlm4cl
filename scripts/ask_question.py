@@ -181,8 +181,7 @@ def ask_notebooklm(question: str, notebook_url: str, headless: bool = True) -> s
 
         # Show generic error to user (no stack trace or path disclosure)
         error_msg = str(e)
-        # Sanitize error message - remove file paths
-        import re
+        # Sanitize error message - remove file paths (re is imported at module level)
         error_msg = re.sub(r'/[^\s]+/', '[path]/', error_msg)
         print(f"  ❌ Error: {error_msg}")
         print(f"  📝 Details logged to: error.log")
